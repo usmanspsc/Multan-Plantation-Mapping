@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Interactive map of 110 sites in Multan, Pakistan, that turned from open land or crop to year-round green between 2017 and 2026, detected with Sentinel-2.">
+<meta property="og:type" content="website"><meta property="og:title" content="New Plantations in Multan Tehsil, 2017 to 2026">
+<meta property="og:description" content="110 satellite-detected sites, 283 hectares. Compare Sentinel-2 images of 2017 and 2026. Covers overall plantation, government and private.">
+<meta property="og:url" content="https://usmanspsc.github.io/Multan-Plantation-Mapping/">
+<meta property="og:image" content="https://usmanspsc.github.io/Multan-Plantation-Mapping/preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:image:alt" content="Satellite map of Multan Tehsil with detected plantation sites">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%231f6b43'/></svg>"><link rel="stylesheet" href="assets/leaflet/leaflet.css"><title>New Plantations in Multan Tehsil, 2017 to 2026</title>
+<style>
+:root{--ink:#17261d;--mut:#5a6a60;--line:#dde4de;--g:#1f6b43}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font:14px/1.45 "Segoe UI",system-ui,Arial,sans-serif;color:var(--ink)}
+body{display:grid;grid-template-columns:350px 1fr;height:100vh}
+#side{overflow-y:auto;background:#fff;border-right:1px solid var(--line);padding:18px}
+h1{font-size:20px;line-height:1.25;margin:0 0 6px}h2{font-size:14px;margin:20px 0 8px}p{margin:0 0 8px}.mut{color:var(--mut);font-size:13px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--mut)}
+label.c{display:inline-flex;align-items:center;gap:5px;margin:0 12px 6px 0;cursor:pointer}.sw{width:16px;height:11px;border:3px solid;display:inline-block}
+select{font:inherit;padding:5px 8px;border:1px solid #b9c5bc;border-radius:6px;background:#fff;width:100%}
+#bars rect.b{fill:var(--g);cursor:pointer}#bars rect.off{opacity:.25}#bars text{font-size:11px;fill:var(--mut)}#bars text.v{fill:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13px}th{position:sticky;top:-18px;background:#fff;text-align:left;font-weight:600;padding:5px 4px;border-bottom:1px solid #b9c5bc}td{padding:5px 4px;border-bottom:1px solid var(--line)}tbody tr{cursor:pointer}tbody tr:hover,tr.sel{background:#eaf3ed}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:focus-visible{outline:2px solid var(--g)}
+#wrap{position:relative;min-width:0}#map{position:absolute;inset:0;background:#2b332e}
+#div{position:absolute;width:3px;background:#fff;z-index:600;box-shadow:0 0 4px #0008;cursor:ew-resize;touch-action:none}#div i{position:absolute;top:50%;left:-17px;width:37px;height:37px;margin-top:-18px;border-radius:50%;background:#fff;box-shadow:0 1px 5px #0007;display:grid;place-items:center;font-style:normal;color:var(--g);font-weight:700}
+.yr{position:absolute;top:12px;z-index:601;background:#17261dd9;color:#fff;padding:4px 10px;border-radius:6px;font-weight:600;pointer-events:none}#yl{left:56px}#yr{right:12px}
+#mode{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:650;background:#fff;border-radius:8px;box-shadow:0 1px 6px #0006;display:flex;overflow:hidden}#mode button{font:inherit;border:0;background:#fff;padding:8px 13px;cursor:pointer;white-space:nowrap}#mode button[aria-pressed=true]{background:var(--g);color:#fff}
+.leaflet-popup-content{margin:12px 14px;line-height:1.45}.pp b.t{font-size:15px}.pp table td{padding:2px 6px 2px 0;border:0}.pp td:first-child{white-space:nowrap;color:var(--mut)}.pp a{color:var(--g);font-weight:600}
+.pl{color:#fff;font-size:11px;text-shadow:0 0 3px #000,0 0 3px #000;white-space:nowrap}
+.hide #div,.hide .yr#yl{display:none}
+@media(max-width:800px){body{grid-template-columns:1fr;grid-template-rows:55vh auto;height:auto}#wrap{grid-row:1;height:55vh}#side{border:0;overflow:visible}th{top:0}#mode button{padding:8px 9px;font-size:13px}}
+.leaflet-control-layers-toggle{background:#fff!important;width:auto!important;height:auto!important;padding:6px 10px;text-decoration:none;color:#17261d;font-size:13px}.leaflet-control-layers-toggle::after{content:"Layers"}#side a{color:var(--g)}
+</style></head><body>
+<div id="side"><h1>New plantations in Multan Tehsil, 2017 to 2026</h1>
+<p class="mut">Sites that were open land or crop in 2017 and now stay green all year. Multan City and Multan Saddar, 1,938 km².</p>
+<div class="kpi"><div><b id="k1"></b><span>sites</span></div><div><b id="k2"></b><span>hectares</span></div><div><b id="k3"></b><span>km linear</span></div></div>
+<p><b>Overall plantation, government and private.</b> Sites can be government projects or private planting such as mango orchards. The satellite data does not tell them apart.</p><p><b>Satellite-detected, not field-verified.</b> A few sites may be lawns or canal-side shrubs.</p>
+<h2>Area by detection year (ha)</h2><svg id="bars" viewBox="0 0 310 130" width="100%" role="img" aria-label="Area by detection year"></svg>
+<p class="mut">The detection year is when a site first stayed green all year. Planting was probably 1 to 4 years earlier (estimate).</p>
+<h2>Filter</h2><div id="fc"></div><select id="ft" aria-label="Site type"><option value="">All site types</option></select>
+<h2>Sites</h2><table><thead><tr><th>ID</th><th>Type</th><th class="n">ha</th><th class="n">Year</th></tr></thead><tbody id="tb"></tbody></table>
+<h2>Method</h2><p class="mut">120 monthly Sentinel-2 images (one per month, 2017 to 2026) were compared at 10 m. Crop fields drop to low greenness every year, while trees do not. A site is kept when it was open or cropped in 2017 and 2018 and stayed green in 2025 and 2026. Compact sites with tall trees already present in the 1 m canopy height data (images mostly 2018 to 2020) were removed.</p>
+<p class="mut"><b>Limits.</b> Compact sites under 1 ha, single thin tree rows and planting from about 2024 onward are mostly missed.</p>
+<h2>Data credits</h2><p class="mut">Imagery contains modified Copernicus Sentinel-2 data (26 May 2017 and 9 May 2026). Canopy height: Meta and World Resources Institute, <a href="https://registry.opendata.aws/dataforgood-fb-forestsv2/">CHMv2</a>, 2026, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, source imagery © 2016 Vantor. Boundaries, canals, roads and places: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a>, ODbL. Map library: Leaflet.</p><h2>Downloads</h2><p class="mut"><a href="data/multan_plantation_sites.kml" download>KML for Google Earth</a><br><a href="data/multan_site_checklist.xlsx" download>Excel list</a><br><a href="data/multan_plantation_sites.geojson" download>GeoJSON for GIS</a><br><a href="data/multan_plantation_layout.pdf">Printable A3 map (PDF)</a><br><a href="https://github.com/usmanspsc/Multan-Plantation-Mapping">Code and method on GitHub</a></p></div>
+<div id="wrap"><div id="map"></div><div class="yr" id="yl">May 2017</div><div class="yr" id="yr">May 2026</div><div id="div"><i>⇔</i></div>
+<div id="mode"><button data-m="c">Compare</button><button data-m="2017">2017</button><button data-m="2026">2026</button></div></div>
+<script src="assets/leaflet/leaflet.js"></script><script src="assets/map_data.js"></script><script>
+const C={High:'#3dff6e',Medium:'#ffe93b',Low:'#ff9a2e'},$=i=>document.getElementById(i);
+const map=L.map('map',{minZoom:10,maxZoom:18,renderer:L.svg({padding:.5})});
+map.attributionControl.setPrefix('Leaflet').addAttribution('Contains modified Copernicus Sentinel data | <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, Overture Maps Foundation');
+const TG=L.GridLayer.extend({createTile(c,done){const i=document.createElement('img');i.alt='';const k=c.z+'/'+c.x+'/'+c.y;i.onload=()=>done(null,i);i.onerror=e=>done(e,i);i.src=TILES.has(k)?'tiles/'+this.options.y+'/'+k+'.webp':L.Util.emptyImageUrl;return i}});
+const mk=y=>{map.createPane('p'+y).style.zIndex=y==2026?201:202;return new TG({y,tileSize:1024,pane:'p'+y,minNativeZoom:10,maxNativeZoom:14,minZoom:10,maxZoom:18}).addTo(map)};
+map.setView([30.15,71.52],11);mk(2026);mk(2017);
+const gj=(d,st)=>L.geoJSON(d,{style:st,interactive:false});
+const bnd=gj(CTX.b,{color:'#fff',weight:2,fill:false,dashArray:'6 4'}).addTo(map);
+const can=gj(CTX.w,{color:'#4fc3ff',weight:1.5}),rd=gj(CTX.r,{color:'#ffd9a0',weight:1.3});
+const pl=L.layerGroup(CTX.p.map(p=>L.marker([p[1],p[0]],{interactive:false,keyboard:false,icon:L.divIcon({className:'pl',html:p[2],iconSize:null})})));
+L.control.layers(null,{'Tehsil boundary':bnd,'Canals':can,'Main roads':rd,'Place names':pl},{collapsed:true,position:'topright'}).addTo(map);can.addTo(map);L.control.scale({imperial:false}).addTo(map);
+document.querySelector('.leaflet-control-layers').style.marginTop='48px';
+let yearF=null;const lay={};
+S.forEach(s=>{const u='https://www.google.com/maps/@?api=1&map_action=map&center='+s.lat+','+s.lon+'&zoom=18&basemap=satellite';
+const g=L.geoJSON(s.g,{style:{color:C[s.conf],weight:2.5,fillOpacity:.06}});
+g.bindPopup(`<div class="pp"><b class="t">${s.id}</b> ${s.typ}<table><tr><td>Area</td><td>${s.ha.toFixed(1)} ha (${(s.ha*2.471).toFixed(1)} acres)</td></tr>${s.L?`<tr><td>Length</td><td>${s.L} m</td></tr>`:''}<tr><td>Last open/crop</td><td>${s.o}</td></tr><tr><td>Detection year</td><td>${s.y}</td></tr><tr><td>Confidence</td><td>${s.conf}</td></tr><tr><td>Trees 2018-20</td><td>${s.chm}%</td></tr><tr><td>Tehsil</td><td>${s.t}</td></tr><tr><td>Nearest place</td><td>${s.j}</td></tr></table><p>Government or private: not known. Not field-verified.</p><a href="${u}" target="_blank" rel="noopener">Open high-resolution view in Google Maps</a></div>`,{maxWidth:310});
+g.on('popupopen',()=>mark(s.id));lay[s.id]=g});
+function mark(id){document.querySelectorAll('#tb tr').forEach(r=>r.classList.toggle('sel',r.dataset.i==id))}
+function go(id){const g=lay[id];map.fitBounds(g.getBounds().pad(1.2),{maxZoom:16});g.openPopup();if(innerWidth<=800)scrollTo({top:0,behavior:'smooth'})}
+$('fc').innerHTML=Object.keys(C).map(k=>`<label class="c"><input type="checkbox" checked value="${k}"><span class="sw" style="border-color:${C[k]};background:#46604f"></span>${k}</label>`).join('')+'<div class="mut" style="margin-bottom:6px">Outline colour shows confidence</div>';
+[...new Set(S.map(s=>s.typ))].forEach(t=>$('ft').add(new Option(t,t)));
+const ys=[2019,2020,2021,2022,2023,2024,2025];
+function draw(){const cs=[...document.querySelectorAll('#fc input:checked')].map(i=>i.value),t=$('ft').value,base=S.filter(s=>cs.includes(s.conf)&&(!t||s.typ==t)),v=base.filter(s=>!yearF||s.y==yearF);
+S.forEach(s=>map.removeLayer(lay[s.id]));v.forEach(s=>lay[s.id].addTo(map));
+$('k1').textContent=v.length;$('k2').textContent=Math.round(v.reduce((a,s)=>a+s.ha,0));$('k3').textContent=(v.reduce((a,s)=>a+(s.L||0),0)/1000).toFixed(1);
+$('tb').innerHTML=v.map(s=>`<tr tabindex="0" data-i="${s.id}"><td>${s.id}</td><td>${s.typ}</td><td class="n">${s.ha.toFixed(1)}</td><td class="n">${s.y}</td></tr>`).join('')||'<tr><td colspan="4">No sites match this filter.</td></tr>';
+const h=ys.map(y=>base.filter(s=>s.y==y).reduce((a,s)=>a+s.ha,0)),m=Math.max(...h,1);
+$('bars').innerHTML=h.map((q,i)=>{const H=q/m*85,x=4+i*44;return `<g data-y="${ys[i]}"><rect x="${x}" y="0" width="38" height="125" fill="transparent" style="cursor:pointer"/><rect class="b ${yearF&&yearF!=ys[i]?'off':''}" x="${x}" y="${105-H}" width="38" height="${H}" rx="2"/><text class="v" x="${x+19}" y="${100-H}" text-anchor="middle">${q<10?q.toFixed(1):Math.round(q)}</text><text x="${x+19}" y="121" text-anchor="middle">${ys[i]}</text></g>`}).join('')}
+$('bars').onclick=e=>{const g=e.target.closest('g');if(g){yearF=yearF==g.dataset.y?null:+g.dataset.y;draw()}};
+$('fc').onchange=$('ft').onchange=draw;$('tb').onclick=e=>{const r=e.target.closest('tr[data-i]');if(r)go(r.dataset.i)};$('tb').onkeydown=e=>{if(e.key=='Enter')go(e.target.dataset.i)};
+const D=$('div');map.createPane('dv').style.zIndex=450;map.getPane('dv').appendChild(D);let f=.5,mode='c';function clip(){const w=map.getSize().x,p=map.getPane('p2017'),nw=map.containerPointToLayerPoint([0,0]),se=map.containerPointToLayerPoint([w*f,map.getSize().y]);
+D.style.left=(se.x-1)+'px';D.style.top=nw.y+'px';D.style.height=(se.y-nw.y)+'px';p.style.display=mode=='2026'?'none':'';p.style.clip=mode=='c'?`rect(${nw.y}px,${se.x}px,${se.y}px,${nw.x}px)`:'';}
+map.on('move zoom resize viewreset zoomend moveend',clip);
+L.DomEvent.disableClickPropagation(D);D.onmousedown=D.ontouchstart=e=>e.stopPropagation();D.onpointerdown=e=>{D.setPointerCapture(e.pointerId);D.onpointermove=v=>{const r=$('map').getBoundingClientRect();f=Math.min(.98,Math.max(.02,(v.clientX-r.left)/r.width));clip()}};D.onpointerup=()=>D.onpointermove=null;
+function setM(m){mode=m;$('wrap').classList.toggle('hide',m!='c');$('yr').textContent=m=='2017'?'May 2017':'May 2026';document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m));clip()}
+$('mode').onclick=e=>{if(e.target.dataset.m)setM(e.target.dataset.m)};
+draw();map.fitBounds(bnd.getBounds());setM('c');
+</script></body></html>
