@@ -1,0 +1,14 @@
+fsspec
+aiohttp
+geopandas
+matplotlib
+mercantile
+numpy
+openpyxl
+pandas
+pillow
+pyarrow
+rasterio
+requests
+scipy
+shapely
